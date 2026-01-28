@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraço Burger - Pedidos Online</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <i class="far fa-clock"></i> Aberto Hoje: 18:00 às 23:30 • <i class="fas fa-motorcycle"></i> Entrega Grátis na região
+    </div>
+
+    <header class="hero">
+        <h1>Terraço Burger</h1>
+        <p>O hambúrguer artesanal que você respeita.</p>
+    </header>
+
+    <div class="container">
+        
+        <h2 class="section-title">Nossos Burgers</h2>
+        <div class="menu-grid" id="burger-list">
+            </div>
+
+        <h2 class="section-title">Bebidas</h2>
+        <div class="menu-grid" id="drink-list">
+            </div>
+
+    </div>
+
+    <div class="cart-bar" id="cart-bar" style="display: none;">
+        <div class="cart-info">
+            <span id="cart-count">0 itens</span>
+            <strong id="cart-total">R$ 0,00</strong>
+        </div>
+        <button class="btn-checkout" onclick="openCheckout()">Ir para Pagamento <i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Finalizar Pedido</h2>
+            
+            <div class="cart-items-list" id="checkout-items">
+                </div>
+            <div style="text-align: right; margin-bottom: 20px; font-size: 1.2rem;">
+                Total: <strong id="checkout-total" style="color: var(--primary);">R$ 0,00</strong>
+            </div>
+
+            <form id="order-form" onsubmit="sendOrder(event)">
+                <div class="form-group">
+                    <label>Seu Nome:</label>
+                    <input type="text" id="cust-name" placeholder="Ex: João da Silva" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Endereço de Entrega (Rua, Número, Bairro):</label>
+                    <textarea id="cust-address" rows="2" placeholder="Ex: Rua das Flores, 123, Centro" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Forma de Pagamento:</label>
+                    <select id="payment-method" onchange="togglePixInfo()" required>
+                        <option value="Cartão de Crédito">Cartão de Crédito (Maquininha)</option>
+                        <option value="Cartão de Débito">Cartão de Débito (Maquininha)</option>
+                        <option value="Dinheiro">Dinheiro (Troco)</option>
+                        <option value="PIX">PIX (Transferência)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Observações sobre o pedido:</label>
+                    <textarea id="order-notes" rows="2" placeholder="Ex: sem cebola, ponto da carne, alergias..."></textarea>
+                </div>
+
+                <div class="pix-info" id="pix-area">
+                    <p>Escaneie o QR Code ou copie a chave abaixo:</p>
+                    <i class="fas fa-qrcode" style="font-size: 3rem; margin: 10px 0; color: #fff;"></i>
+                    <span class="pix-key">chave@terracoburger.com.br</span>
+                    <small style="color: #bbb; display: block;">Ao finalizar, envie o comprovante no WhatsApp.</small>
+                </div>
+
+                <button type="submit" class="btn-finish" id="btn-finish-order">
+                    <i class="fab fa-whatsapp"></i> Finalizar Pedido
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js" defer></script>
+</body>
+</html>
